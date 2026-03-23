@@ -1,5 +1,6 @@
 import SectionHeading from "./SectionHeading";
 import SkillBar from "./SkillBar";
+import ScrollReveal from "./ScrollReveal";
 
 const skills = [
   { name: "Python", level: 88, color: "cyan" as const },
@@ -15,12 +16,16 @@ const skills = [
 const SkillsSection = () => (
   <section id="skills" className="relative z-10 py-24 px-6">
     <div className="max-w-3xl mx-auto">
-      <SectionHeading title="Skills" subtitle="Technical Arsenal" gradient="cyan" />
-      <div className="grid md:grid-cols-2 gap-x-12">
-        {skills.map((s) => (
-          <SkillBar key={s.name} name={s.name} level={s.level} color={s.color} />
-        ))}
-      </div>
+      <ScrollReveal direction="up">
+        <SectionHeading title="Skills" subtitle="Technical Arsenal" gradient="cyan" />
+      </ScrollReveal>
+      <ScrollReveal direction="up" delay={0.2}>
+        <div className="grid md:grid-cols-2 gap-x-12">
+          {skills.map((s) => (
+            <SkillBar key={s.name} name={s.name} level={s.level} color={s.color} />
+          ))}
+        </div>
+      </ScrollReveal>
     </div>
   </section>
 );
