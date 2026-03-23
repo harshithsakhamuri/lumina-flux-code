@@ -1,6 +1,5 @@
 import SectionHeading from "./SectionHeading";
 import TiltCard from "./TiltCard";
-import ScrollReveal from "./ScrollReveal";
 import { Award } from "lucide-react";
 
 const credentials = [
@@ -14,24 +13,20 @@ const credentials = [
 const CredentialsSection = () => (
   <section id="credentials" className="relative z-10 py-24 px-6">
     <div className="max-w-3xl mx-auto">
-      <ScrollReveal direction="up">
-        <SectionHeading title="Credentials" subtitle="Certifications" gradient="cyan" />
-      </ScrollReveal>
+      <SectionHeading title="Credentials" subtitle="Certifications" gradient="cyan" />
       <div className="space-y-4">
-        {credentials.map((c, i) => (
-          <ScrollReveal key={c.name} direction="right" delay={i * 0.1}>
-            <TiltCard glowColor="cyan" className="!p-4">
-              <div className="flex items-center gap-4">
-                <div className="p-2 rounded-lg bg-secondary/10 shrink-0">
-                  <Award className="w-4 h-4 text-secondary" />
-                </div>
-                <div>
-                  <h3 className="font-medium text-sm text-foreground">{c.name}</h3>
-                  <p className="text-xs text-muted-foreground mt-0.5">{c.issuer}</p>
-                </div>
+        {credentials.map((c) => (
+          <TiltCard key={c.name} glowColor="cyan" className="!p-4">
+            <div className="flex items-center gap-4">
+              <div className="p-2 rounded-lg bg-secondary/10 shrink-0">
+                <Award className="w-4 h-4 text-secondary" />
               </div>
-            </TiltCard>
-          </ScrollReveal>
+              <div>
+                <h3 className="font-medium text-sm text-foreground">{c.name}</h3>
+                <p className="text-xs text-muted-foreground mt-0.5">{c.issuer}</p>
+              </div>
+            </div>
+          </TiltCard>
         ))}
       </div>
     </div>
